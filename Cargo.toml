@@ -1,0 +1,30 @@
+[package]
+name = "ro-crate-rs-tui"
+version = "0.4.11"
+edition = "2021"
+repository = "https://github.com/intbio-ncl/ro-crate-rs"
+authors = ["Matt Burridge <m.burridge1@newcastle.ac.uk>"]
+autoexamples = false
+license = "Apache-2.0"
+description = "Cli tool for creating, modifying, validating and reading RO-Crates"
+keywords = ["researchobject","ro-crate","ro","metadata","jsonld"]
+categories = ["command-line-utilities"]
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+chrono = { version = "0.4.42", features = ["serde"]}
+rocraters = { git = "https://github.com/arunaengine/ro-crate-rs.git", branch = "feat/tui-syntax-highlighting"}
+serde_json = "1.0.145"
+serde = { version = "1.0", features = ["derive"] }
+url = "2.5.7"
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+ratatui = "0.29"
+thiserror = "2.0.17"
+rocrate-indexer = { git = "https://github.com/arunaengine/rocrate-indexer.git"}
+syntect = "5.3.0"
+
+[[bin]]
+name = "rocraters"  
+path = "src/main.rs"
